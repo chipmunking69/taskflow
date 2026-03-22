@@ -2,20 +2,6 @@ import React from 'react';
 import { CATEGORIES } from '../App';
 import './Toolbar.css';
 
-/**
- * Toolbar — панель управления списком задач.
- * Содержит: поиск, фильтр по статусу, фильтр по категории, кнопку очистки.
- *
- * Пропсы:
- *  @param {string}   search      — строка поиска
- *  @param {Function} setSearch   — сеттер поиска
- *  @param {string}   filter      — текущий статус-фильтр ('all'|'active'|'done')
- *  @param {Function} setFilter   — сеттер статус-фильтра
- *  @param {string}   catFilter   — текущий категорийный фильтр
- *  @param {Function} setCatFilter— сеттер категорийного фильтра
- *  @param {number}   doneCount   — кол-во выполненных задач
- *  @param {Function} onClearDone — удалить все выполненные
- */
 function Toolbar({
   search, setSearch,
   filter, setFilter,
@@ -30,9 +16,7 @@ function Toolbar({
 
   return (
     <>
-      {/* Строка: поиск + фильтры по статусу + очистка */}
       <div className="toolbar">
-        {/* 🔎 Поиск */}
         <div className="search-wrap">
           <span className="search-icon" aria-hidden="true">›</span>
           <input
@@ -45,7 +29,6 @@ function Toolbar({
           />
         </div>
 
-        {/* Фильтр по статусу */}
         <div className="filter-btns" role="group" aria-label="Фильтр по статусу">
           {STATUS_FILTERS.map(({ val, label }) => (
             <button
@@ -58,7 +41,6 @@ function Toolbar({
           ))}
         </div>
 
-        {/* 🗑️ Очистить выполненные */}
         {doneCount > 0 && (
           <button className="btn-clear" onClick={onClearDone} title="Удалить все выполненные">
             Удалить выполненные ({doneCount})
@@ -66,7 +48,6 @@ function Toolbar({
         )}
       </div>
 
-      {/* 🏷️ Фильтр по категориям */}
       <div className="cat-filter" role="group" aria-label="Фильтр по категории">
         <button
           className={`cat-filter-btn ${catFilter === 'all' ? 'active' : ''}`}

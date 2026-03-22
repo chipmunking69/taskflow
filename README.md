@@ -1,6 +1,6 @@
 # Менеджер задач
 
-Учебный проект по React.
+Учебный проект по React + Redux.
 
 ## Запуск
 
@@ -8,6 +8,25 @@
 npm install
 npm start
 ```
+
+## Архитектура после внедрения Redux
+
+Раньше все задачи хранились в useState внутри App.js. Теперь состояние задач вынесено в Redux store. App.js больше не хранит массив задач — он читает их через useSelector и отправляет действия через dispatch. Локальный state остался только для UI-элементов (текст ввода, фильтры, поиск).
+
+## Файлы Redux
+
+**store.js** — создаёт store через configureStore, подключает tasksReducer.
+
+**tasksSlice.js** — слайс с редьюсерами:
+- addTask — добавляет задачу в начало массива
+- toggleTask — переключает done у задачи по id
+- removeTask — удаляет задачу по id
+- clearDone — удаляет все выполненные задачи
+
+Селекторы:
+- selectAllTasks — все задачи
+- selectActiveTasks — задачи где done = false
+- selectDoneTasks — задачи где done = true
 
 ## Что реализовано
 
@@ -25,4 +44,4 @@ npm start
 
 ## Стек
 
-React 18, хуки (useState, useEffect, useMemo), localStorage
+React 18, Redux Toolkit, React-Redux, localStorage

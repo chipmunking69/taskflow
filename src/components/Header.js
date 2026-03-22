@@ -1,10 +1,6 @@
 import React from 'react';
 import './Header.css';
 
-/**
- * Header — шапка приложения с логотипом.
- * Пропсы: нет (статический компонент)
- */
 function Header() {
   return (
     <header className="header">

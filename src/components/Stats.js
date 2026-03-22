@@ -1,19 +1,9 @@
 import React from 'react';
 import './Stats.css';
 
-/**
- * Stats — статистика задач + прогресс-бар выполнения.
- *
- * Пропсы:
- *  @param {number} total  — всего задач
- *  @param {number} active — активных задач
- *  @param {number} done   — выполненных задач
- *  @param {number} pct    — процент выполнения (0–100)
- */
 function Stats({ total, active, done, pct }) {
   return (
     <>
-      {/* Карточки статистики */}
       <div className="stats-row">
         <div className="stat-card total">
           <div className="stat-num">{total}</div>
@@ -29,7 +19,6 @@ function Stats({ total, active, done, pct }) {
         </div>
       </div>
 
-      {/* Прогресс-бар (отображается только когда есть задачи) */}
       {total > 0 && (
         <div className="progress-wrap">
           <div className="progress-header">
